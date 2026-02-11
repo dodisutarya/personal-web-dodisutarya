@@ -1,0 +1,46 @@
+<% content_for(:title) { "Experiences" } %>
+
+<div class="admin-content__header">
+  <h1 class="admin-content__title">Experiences</h1>
+  <a href="<%= new_admin_experience_path %>" class="btn btn--primary">+ New Experience</a>
+</div>
+
+<% if @experiences.any? %>
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Role</th>
+        <th>Company</th>
+        <th>Period</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @experiences.each do |exp| %>
+        <tr>
+          <td><strong><%= exp.role %></strong></td>
+          <td><%= exp.company %></td>
+          <td style="font-family: var(--font-mono); font-size: 0.85rem;"><%= exp.duration %></td>
+          <td>
+            <% if exp.current? %>
+              <span class="badge badge--success">Current</span>
+            <% else %>
+              <span class="badge badge--info">Past</span>
+            <% end %>
+          </td>
+          <td class="admin-table__actions">
+            <a href="<%= edit_admin_experience_path(exp) %>" class="btn btn--small btn--outline">Edit</a>
+            <%= link_to "Delete", admin_experience_path(exp), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn--small btn--danger" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <div class="empty-state">
+    <div class="empty-state__icon">💼</div>
+    <h3 class="empty-state__title">No experiences yet</h3>
+    <a href="<%= new_admin_experience_path %>" class="btn btn--primary" style="margin-top: var(--space-md);">+ New Experience</a>
+  </div>
+<% end %>

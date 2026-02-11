@@ -1,0 +1,48 @@
+<% content_for(:title) { "Contact" } %>
+
+<section class="section" style="padding-top: 120px;">
+  <div class="container container--narrow">
+    <div class="section__header">
+      <p class="section__label">Get In Touch</p>
+      <h2 class="section__title">Send Me a Message</h2>
+      <p class="section__subtitle">Have a question or want to work together? Drop me a message!</p>
+    </div>
+
+    <div class="contact-section">
+      <%= form_with(model: @contact, url: contacts_path, class: "contact-form") do |f| %>
+        <% if @contact.errors.any? %>
+          <div class="flash flash--alert" style="margin-bottom: var(--space-lg);">
+            <strong>Please fix the following errors:</strong>
+            <ul style="margin-top: var(--space-sm); padding-left: var(--space-lg);">
+              <% @contact.errors.full_messages.each do |msg| %>
+                <li><%= msg %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div class="form-group">
+          <%= f.label :name %>
+          <%= f.text_field :name, class: "form-control", placeholder: "Your name" %>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :email %>
+          <%= f.email_field :email, class: "form-control", placeholder: "your@email.com" %>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :subject %>
+          <%= f.text_field :subject, class: "form-control", placeholder: "What's this about?" %>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :message %>
+          <%= f.text_area :message, class: "form-control", placeholder: "Your message...", rows: 6 %>
+        </div>
+
+        <%= f.submit "Send Message →", class: "btn btn--primary btn--full" %>
+      <% end %>
+    </div>
+  </div>
+</section>

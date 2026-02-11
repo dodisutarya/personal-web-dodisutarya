@@ -1,0 +1,65 @@
+<% content_for(:title) { title } %>
+
+<div class="admin-content__header">
+  <h1 class="admin-content__title"><%= title %></h1>
+  <a href="<%= admin_projects_path %>" class="btn btn--outline">← Back</a>
+</div>
+
+<div class="admin-form">
+  <%= form_with(model: project, url: url, method: local_assigns[:method] || :post) do |f| %>
+    <% if project.errors.any? %>
+      <div class="flash flash--alert">
+        <% project.errors.full_messages.each do |msg| %>
+          <p><%= msg %></p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= f.label :title %>
+      <%= f.text_field :title, class: "form-control", placeholder: "Project title" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :description %>
+      <%= f.text_area :description, class: "form-control", rows: 5, placeholder: "Describe the project..." %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :technologies, "Technologies (comma-separated)" %>
+      <%= f.text_field :technologies, class: "form-control", placeholder: "Ruby, Rails, JavaScript, React" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :image_url, "Image URL" %>
+      <%= f.text_field :image_url, class: "form-control", placeholder: "https://..." %>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <%= f.label :live_url, "Live Demo URL" %>
+        <%= f.text_field :live_url, class: "form-control", placeholder: "https://..." %>
+      </div>
+      <div class="form-group">
+        <%= f.label :source_url, "Source Code URL" %>
+        <%= f.text_field :source_url, class: "form-control", placeholder: "https://github.com/..." %>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <%= f.label :position %>
+        <%= f.number_field :position, class: "form-control", placeholder: "0" %>
+      </div>
+      <div class="form-group form-check" style="align-self: end; padding-bottom: 0.5rem;">
+        <%= f.check_box :featured %>
+        <%= f.label :featured, "Featured project" %>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <%= f.submit "Save Project", class: "btn btn--primary" %>
+      <a href="<%= admin_projects_path %>" class="btn btn--outline">Cancel</a>
+    </div>
+  <% end %>
+</div>

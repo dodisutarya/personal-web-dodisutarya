@@ -1,0 +1,52 @@
+<% content_for(:title) { "Projects" } %>
+
+<div class="admin-content__header">
+  <h1 class="admin-content__title">Projects</h1>
+  <a href="<%= new_admin_project_path %>" class="btn btn--primary">+ New Project</a>
+</div>
+
+<% if @projects.any? %>
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Technologies</th>
+        <th>Featured</th>
+        <th>Position</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @projects.each do |project| %>
+        <tr>
+          <td><strong><%= project.title %></strong></td>
+          <td>
+            <% project.technologies_list.first(3).each do |tech| %>
+              <span class="tag"><%= tech %></span>
+            <% end %>
+          </td>
+          <td>
+            <% if project.featured? %>
+              <span class="badge badge--success">Yes</span>
+            <% else %>
+              <span class="badge badge--info">No</span>
+            <% end %>
+          </td>
+          <td><%= project.position %></td>
+          <td class="admin-table__actions">
+            <a href="<%= admin_project_path(project) %>" class="btn btn--small btn--outline">View</a>
+            <a href="<%= edit_admin_project_path(project) %>" class="btn btn--small btn--outline">Edit</a>
+            <%= link_to "Delete", admin_project_path(project), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn--small btn--danger" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <div class="empty-state">
+    <div class="empty-state__icon">🚀</div>
+    <h3 class="empty-state__title">No projects yet</h3>
+    <p>Create your first project to get started.</p>
+    <a href="<%= new_admin_project_path %>" class="btn btn--primary" style="margin-top: var(--space-md);">+ New Project</a>
+  </div>
+<% end %>

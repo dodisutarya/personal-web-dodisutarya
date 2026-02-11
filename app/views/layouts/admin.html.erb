@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Admin — <%= content_for(:title) || "Dashboard" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <% if current_admin %>
+      <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+          <div class="admin-sidebar__header">
+            <div class="admin-sidebar__logo">Portfolio</div>
+            <div class="admin-sidebar__label">Admin Panel</div>
+          </div>
+
+          <ul class="admin-nav">
+            <li class="admin-nav__item <%= 'admin-nav__item--active' if controller_name == 'dashboard' %>">
+              <a href="<%= admin_root_path %>">📊 Dashboard</a>
+            </li>
+            <li class="admin-nav__item <%= 'admin-nav__item--active' if controller_name == 'profiles' %>">
+              <a href="<%= edit_admin_profile_path %>">👤 Profile</a>
+            </li>
+
+            <div class="admin-nav__divider"></div>
+
+            <li class="admin-nav__item <%= 'admin-nav__item--active' if controller_name == 'projects' %>">
+              <a href="<%= admin_projects_path %>">🚀 Projects</a>
+            </li>
+            <li class="admin-nav__item <%= 'admin-nav__item--active' if controller_name == 'skills' %>">
+              <a href="<%= admin_skills_path %>">⚡ Skills</a>
+            </li>
+            <li class="admin-nav__item <%= 'admin-nav__item--active' if controller_name == 'experiences' %>">
+              <a href="<%= admin_experiences_path %>">💼 Experiences</a>
+            </li>
+            <li class="admin-nav__item <%= 'admin-nav__item--active' if controller_name == 'educations' %>">
+              <a href="<%= admin_educations_path %>">🎓 Education</a>
+            </li>
+
+            <div class="admin-nav__divider"></div>
+
+            <li class="admin-nav__item <%= 'admin-nav__item--active' if controller_name == 'contacts' %>">
+              <a href="<%= admin_contacts_path %>">
+                ✉️ Messages
+                <% unread = Contact.unread.count %>
+                <% if unread > 0 %>
+                  <span class="admin-nav__badge"><%= unread %></span>
+                <% end %>
+              </a>
+            </li>
+
+            <div class="admin-nav__divider"></div>
+
+            <li class="admin-nav__item">
+              <a href="<%= root_path %>" target="_blank">🌐 View Site</a>
+            </li>
+            <li class="admin-nav__item">
+              <%= link_to "🚪 Logout", admin_logout_path, data: { turbo_method: :delete } %>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+          <% if notice %>
+            <div class="flash flash--notice"><%= notice %></div>
+          <% end %>
+          <% if alert %>
+            <div class="flash flash--alert"><%= alert %></div>
+          <% end %>
+
+          <%= yield %>
+        </main>
+      </div>
+    <% else %>
+      <!-- Login page (no sidebar) -->
+      <main style="min-height: 100vh; display: flex; align-items: center; justify-content: center;">
+        <% if alert %>
+          <div class="flash flash--alert" style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 100;"><%= alert %></div>
+        <% end %>
+        <%= yield %>
+      </main>
+    <% end %>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+<% content_for(:title) { title } %>
+
+<div class="admin-content__header">
+  <h1 class="admin-content__title"><%= title %></h1>
+  <a href="<%= admin_educations_path %>" class="btn btn--outline">← Back</a>
+</div>
+
+<div class="admin-form">
+  <%= form_with(model: education, url: url, method: local_assigns[:method] || :post) do |f| %>
+    <% if education.errors.any? %>
+      <div class="flash flash--alert">
+        <% education.errors.full_messages.each do |msg| %><p><%= msg %></p><% end %>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= f.label :institution %>
+      <%= f.text_field :institution, class: "form-control", placeholder: "e.g. University Name" %>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <%= f.label :degree %>
+        <%= f.text_field :degree, class: "form-control", placeholder: "e.g. Bachelor of Science" %>
+      </div>
+      <div class="form-group">
+        <%= f.label :field, "Field of Study" %>
+        <%= f.text_field :field, class: "form-control", placeholder: "e.g. Computer Science" %>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <%= f.label :start_date %>
+        <%= f.date_field :start_date, class: "form-control" %>
+      </div>
+      <div class="form-group">
+        <%= f.label :end_date %>
+        <%= f.date_field :end_date, class: "form-control" %>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :description %>
+      <%= f.text_area :description, class: "form-control", rows: 3, placeholder: "Notable achievements, GPA, etc." %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :position %>
+      <%= f.number_field :position, class: "form-control", placeholder: "0" %>
+    </div>
+
+    <div class="form-actions">
+      <%= f.submit "Save Education", class: "btn btn--primary" %>
+      <a href="<%= admin_educations_path %>" class="btn btn--outline">Cancel</a>
+    </div>
+  <% end %>
+</div>

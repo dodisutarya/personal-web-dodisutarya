@@ -1,0 +1,53 @@
+<% content_for(:title) { "Projects" } %>
+
+<section class="section" style="padding-top: 120px;">
+  <div class="container">
+    <div class="section__header">
+      <p class="section__label">Portfolio</p>
+      <h2 class="section__title">All Projects</h2>
+      <p class="section__subtitle">A collection of my work and side projects</p>
+    </div>
+
+    <% if @projects.any? %>
+      <div class="projects-grid">
+        <% @projects.each do |project| %>
+          <div class="project-card">
+            <% if project.featured? %>
+              <span class="project-card__featured-badge">Featured</span>
+            <% end %>
+            <% if project.image_url.present? %>
+              <img src="<%= project.image_url %>" alt="<%= project.title %>" class="project-card__image">
+            <% else %>
+              <div class="project-card__image-placeholder">🚀</div>
+            <% end %>
+            <div class="project-card__body">
+              <h3 class="project-card__title">
+                <a href="<%= project_path(project) %>"><%= project.title %></a>
+              </h3>
+              <p class="project-card__description"><%= project.description %></p>
+              <div class="project-card__tags">
+                <% project.technologies_list.each do |tech| %>
+                  <span class="tag"><%= tech %></span>
+                <% end %>
+              </div>
+              <div class="project-card__links">
+                <% if project.live_url.present? %>
+                  <a href="<%= project.live_url %>" target="_blank">🔗 Live Demo</a>
+                <% end %>
+                <% if project.source_url.present? %>
+                  <a href="<%= project.source_url %>" target="_blank">📁 Source Code</a>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <div class="empty-state__icon">📂</div>
+        <h3 class="empty-state__title">No projects yet</h3>
+        <p>Projects will be displayed here once added.</p>
+      </div>
+    <% end %>
+  </div>
+</section>

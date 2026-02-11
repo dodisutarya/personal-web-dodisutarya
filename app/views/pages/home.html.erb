@@ -1,0 +1,134 @@
+<% content_for(:title) { "Home" } %>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <div class="hero__content">
+      <p class="hero__greeting">👋 Hello, I'm</p>
+      <h1 class="hero__name">
+        <span><%= @profile&.name || "Your Name" %></span>
+      </h1>
+      <p class="hero__title"><%= @profile&.title || "Full Stack Developer" %></p>
+      <p class="hero__bio"><%= @profile&.bio || "Passionate about building beautiful and functional web applications." %></p>
+      <div class="hero__cta">
+        <a href="<%= projects_path %>" class="btn btn--primary">View My Work →</a>
+        <a href="<%= new_contact_path %>" class="btn btn--outline">Get In Touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Projects -->
+<% if @featured_projects&.any? %>
+  <section class="section">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__label">Portfolio</p>
+        <h2 class="section__title">Featured Projects</h2>
+        <p class="section__subtitle">Some of my recent work that I'm proud of</p>
+      </div>
+
+      <div class="projects-grid">
+        <% @featured_projects.each do |project| %>
+          <div class="project-card">
+            <span class="project-card__featured-badge">Featured</span>
+            <% if project.image_url.present? %>
+              <img src="<%= project.image_url %>" alt="<%= project.title %>" class="project-card__image">
+            <% else %>
+              <div class="project-card__image-placeholder">🚀</div>
+            <% end %>
+            <div class="project-card__body">
+              <h3 class="project-card__title">
+                <a href="<%= project_path(project) %>"><%= project.title %></a>
+              </h3>
+              <p class="project-card__description"><%= project.description %></p>
+              <div class="project-card__tags">
+                <% project.technologies_list.each do |tech| %>
+                  <span class="tag"><%= tech %></span>
+                <% end %>
+              </div>
+              <div class="project-card__links">
+                <% if project.live_url.present? %>
+                  <a href="<%= project.live_url %>" target="_blank">🔗 Live Demo</a>
+                <% end %>
+                <% if project.source_url.present? %>
+                  <a href="<%= project.source_url %>" target="_blank">📁 Source Code</a>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <div style="text-align: center; margin-top: var(--space-2xl);">
+        <a href="<%= projects_path %>" class="btn btn--outline">View All Projects →</a>
+      </div>
+    </div>
+  </section>
+<% end %>
+
+<!-- Skills Section -->
+<% if @skills&.any? %>
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__label">Expertise</p>
+        <h2 class="section__title">Skills & Technologies</h2>
+      </div>
+
+      <% @skills.each do |category, skills| %>
+        <div class="skills-category">
+          <h3 class="skills-category__title"><%= category || "General" %></h3>
+          <div class="skills-grid">
+            <% skills.each do |skill| %>
+              <div class="skill-item">
+                <div class="skill-item__header">
+                  <span class="skill-item__name"><%= skill.name %></span>
+                  <span class="skill-item__percent"><%= skill.proficiency %>%</span>
+                </div>
+                <div class="skill-item__bar">
+                  <div class="skill-item__progress" style="width: <%= skill.proficiency %>%"></div>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </section>
+<% end %>
+
+<!-- Experience Preview -->
+<% if @experiences&.any? %>
+  <section class="section">
+    <div class="container container--narrow">
+      <div class="section__header">
+        <p class="section__label">Career</p>
+        <h2 class="section__title">Work Experience</h2>
+      </div>
+
+      <div class="timeline">
+        <% @experiences.each do |exp| %>
+          <div class="timeline-item">
+            <span class="timeline-item__period"><%= exp.duration %></span>
+            <h3 class="timeline-item__title"><%= exp.role %></h3>
+            <p class="timeline-item__subtitle"><%= exp.company %></p>
+            <p class="timeline-item__description"><%= exp.description %></p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+<% end %>
+
+<!-- Contact CTA -->
+<section class="section" style="background: var(--color-bg-alt);">
+  <div class="container" style="text-align: center;">
+    <div class="section__header">
+      <p class="section__label">Let's Connect</p>
+      <h2 class="section__title">Have a project in mind?</h2>
+      <p class="section__subtitle">I'd love to hear from you. Let's build something great together.</p>
+    </div>
+    <a href="<%= new_contact_path %>" class="btn btn--primary">Send Me a Message →</a>
+  </div>
+</section>

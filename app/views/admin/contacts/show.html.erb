@@ -1,0 +1,37 @@
+<% content_for(:title) { "Message from #{@contact.name}" } %>
+
+<div class="admin-content__header">
+  <h1 class="admin-content__title">Message</h1>
+  <div style="display: flex; gap: var(--space-sm);">
+    <%= link_to "Delete", admin_contact_path(@contact), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn--danger" %>
+    <a href="<%= admin_contacts_path %>" class="btn btn--outline">← Back</a>
+  </div>
+</div>
+
+<div class="admin-form" style="max-width: 100%;">
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); margin-bottom: var(--space-xl);">
+    <div>
+      <p style="font-size: 0.8rem; color: var(--color-text-dim); text-transform: uppercase; letter-spacing: 0.5px;">From</p>
+      <p style="font-weight: 600; font-size: 1.1rem;"><%= @contact.name %></p>
+    </div>
+    <div>
+      <p style="font-size: 0.8rem; color: var(--color-text-dim); text-transform: uppercase; letter-spacing: 0.5px;">Email</p>
+      <p><a href="mailto:<%= @contact.email %>"><%= @contact.email %></a></p>
+    </div>
+    <div>
+      <p style="font-size: 0.8rem; color: var(--color-text-dim); text-transform: uppercase; letter-spacing: 0.5px;">Subject</p>
+      <p><%= @contact.subject.presence || "No subject" %></p>
+    </div>
+    <div>
+      <p style="font-size: 0.8rem; color: var(--color-text-dim); text-transform: uppercase; letter-spacing: 0.5px;">Date</p>
+      <p style="font-family: var(--font-mono); font-size: 0.9rem;"><%= @contact.created_at.strftime("%B %d, %Y at %H:%M") %></p>
+    </div>
+  </div>
+
+  <div style="border-top: 1px solid var(--color-border); padding-top: var(--space-lg);">
+    <p style="font-size: 0.8rem; color: var(--color-text-dim); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: var(--space-sm);">Message</p>
+    <div style="line-height: 1.8; color: var(--color-text);">
+      <%= simple_format(@contact.message) %>
+    </div>
+  </div>
+</div>

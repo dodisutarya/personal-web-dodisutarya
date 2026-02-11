@@ -1,0 +1,71 @@
+<% content_for(:title) { "Dashboard" } %>
+
+<div class="admin-content__header">
+  <h1 class="admin-content__title">Dashboard</h1>
+</div>
+
+<!-- Stats -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-card__value"><%= @projects_count %></div>
+    <div class="stat-card__label">Projects</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card__value"><%= @skills_count %></div>
+    <div class="stat-card__label">Skills</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card__value"><%= @experiences_count %></div>
+    <div class="stat-card__label">Experiences</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card__value"><%= @educations_count %></div>
+    <div class="stat-card__label">Education</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card__value"><%= @unread_contacts_count %></div>
+    <div class="stat-card__label">Unread Messages</div>
+  </div>
+</div>
+
+<!-- Recent Messages -->
+<h2 style="font-size: 1.2rem; font-weight: 700; margin-bottom: var(--space-md);">Recent Messages</h2>
+
+<% if @recent_contacts.any? %>
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Status</th>
+        <th>From</th>
+        <th>Subject</th>
+        <th>Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @recent_contacts.each do |contact| %>
+        <tr>
+          <td>
+            <% if contact.read? %>
+              <span class="badge badge--success">Read</span>
+            <% else %>
+              <span class="badge badge--warning">New</span>
+            <% end %>
+          </td>
+          <td><%= contact.name %></td>
+          <td><%= contact.subject.presence || "No subject" %></td>
+          <td><%= contact.created_at.strftime("%b %d, %Y") %></td>
+          <td>
+            <a href="<%= admin_contact_path(contact) %>" class="btn btn--small btn--outline">View</a>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <div class="empty-state">
+    <div class="empty-state__icon">✉️</div>
+    <h3 class="empty-state__title">No messages yet</h3>
+    <p>Messages from visitors will appear here.</p>
+  </div>
+<% end %>

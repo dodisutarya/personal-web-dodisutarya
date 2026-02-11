@@ -1,0 +1,21 @@
+<div class="admin-form" style="width: 100%; max-width: 400px;">
+  <div style="text-align: center; margin-bottom: var(--space-2xl);">
+    <div style="font-size: 2.5rem; margin-bottom: var(--space-md);">🔐</div>
+    <h1 style="font-size: 1.5rem; font-weight: 800;">Admin Login</h1>
+    <p style="color: var(--color-text-muted); font-size: 0.9rem; margin-top: var(--space-xs);">Sign in to manage your portfolio</p>
+  </div>
+
+  <%= form_with(url: admin_login_path, method: :post) do |f| %>
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" name="email" id="email" class="form-control" placeholder="admin@portfolio.com" required autofocus>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password" class="form-control" placeholder="••••••••" required>
+    </div>
+
+    <button type="submit" class="btn btn--primary btn--full">Sign In →</button>
+  <% end %>
+</div>

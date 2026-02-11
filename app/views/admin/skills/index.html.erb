@@ -1,0 +1,47 @@
+<% content_for(:title) { "Skills" } %>
+
+<div class="admin-content__header">
+  <h1 class="admin-content__title">Skills</h1>
+  <a href="<%= new_admin_skill_path %>" class="btn btn--primary">+ New Skill</a>
+</div>
+
+<% if @skills.any? %>
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Proficiency</th>
+        <th>Position</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @skills.each do |skill| %>
+        <tr>
+          <td><strong><%= skill.name %></strong></td>
+          <td><span class="tag"><%= skill.category || "General" %></span></td>
+          <td>
+            <div style="display: flex; align-items: center; gap: var(--space-sm);">
+              <div class="skill-item__bar" style="width: 100px;">
+                <div class="skill-item__progress" style="width: <%= skill.proficiency %>%"></div>
+              </div>
+              <span style="font-size: 0.8rem; color: var(--color-text-muted);"><%= skill.proficiency %>%</span>
+            </div>
+          </td>
+          <td><%= skill.position %></td>
+          <td class="admin-table__actions">
+            <a href="<%= edit_admin_skill_path(skill) %>" class="btn btn--small btn--outline">Edit</a>
+            <%= link_to "Delete", admin_skill_path(skill), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn--small btn--danger" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <div class="empty-state">
+    <div class="empty-state__icon">⚡</div>
+    <h3 class="empty-state__title">No skills yet</h3>
+    <a href="<%= new_admin_skill_path %>" class="btn btn--primary" style="margin-top: var(--space-md);">+ New Skill</a>
+  </div>
+<% end %>

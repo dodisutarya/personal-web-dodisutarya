@@ -1,0 +1,32 @@
+<% content_for(:title) { @project.title } %>
+
+<div class="project-detail">
+  <div class="container container--narrow">
+    <a href="<%= projects_path %>" class="project-detail__back">← Back to Projects</a>
+
+    <h1 class="project-detail__title"><%= @project.title %></h1>
+
+    <div class="project-detail__meta">
+      <% @project.technologies_list.each do |tech| %>
+        <span class="tag"><%= tech %></span>
+      <% end %>
+    </div>
+
+    <% if @project.image_url.present? %>
+      <img src="<%= @project.image_url %>" alt="<%= @project.title %>" class="project-detail__image">
+    <% end %>
+
+    <div class="project-detail__body">
+      <%= simple_format(@project.description) %>
+    </div>
+
+    <div style="display: flex; gap: var(--space-md); margin-top: var(--space-2xl);">
+      <% if @project.live_url.present? %>
+        <a href="<%= @project.live_url %>" class="btn btn--primary" target="_blank">🔗 Live Demo</a>
+      <% end %>
+      <% if @project.source_url.present? %>
+        <a href="<%= @project.source_url %>" class="btn btn--outline" target="_blank">📁 Source Code</a>
+      <% end %>
+    </div>
+  </div>
+</div>
